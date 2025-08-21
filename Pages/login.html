@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="../Public/Icon.jpg">
+<link rel="stylesheet" href="../CSS/all.min.css">
+<link rel="stylesheet" href="../CSS/bootstrap.min.css">
+<title>3la Allah Log In</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background-image: url(../Public/logincover.avif);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: brown;
+}
+.btn {
+    background-color: tan;
+    cursor: pointer;
+    color: brown;
+    transition: background-color 0.3s, color 0.3s;
+}
+h1 { font-size: 78px; }
+</style>
+</head>
+<body>
+<div class="container d-flex align-items-center justify-content-center vh-100">
+<div class="row">
+<div class="col-md-12 ">
+<h1 class="mt-5 mb-5 text-center">Welcome to 3la Allah App</h1>
+<form onsubmit="logIn(event)">
+<div>
+<label for="logemail" class="block text-sm font-semibold mb-2">User Name</label>
+<input type="text" id="logemail" class="form-control w-full p-3 rounded-md border-2" required>
+</div>
+<div>
+<label for="logpassword" class="block mt-3 font-semibold mb-2">Password</label>
+<input type="password" id="logpassword" class="form-control w-full p-3 rounded-md border-2" required>
+</div>
+<button type="submit" class="btn btn-warning mt-4 mb-4 fw-bolder fs-3 me-4">Log In</button>
+</form>
+</div>
+</div>
+</div>
+<script src="../Scripts/all.min.js"></script>
+<script src="../Scripts/bootstrap.bundle.min.js"></script>
+<script src="../Scripts/shared.js"></script>
+</body>
+</html>

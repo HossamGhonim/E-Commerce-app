@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+    <!-- font-awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- bootstrap library -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-100 mb-5">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+            <a href="home.html" class="text-xl font-bold text-blue-600">فريق علي الله</a>
+            <ul class="flex space-x-6 text-gray-700">
+                <li><a href="home.html" class="hover:text-blue-500">Home</a></li>
+                <li><a href="home.html" class="hover:text-blue-500">Shop</a></li>
+                <!-- <li><a href="#" class="hover:text-blue-500">Wishlist</a></li> -->
+                <li>
+                    <a href="../Pages/cart.html" class="hover:text-blue-500">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cart-quantity">Quantity: 0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6">
+        <aside class="lg:w-1/4 bg-white p-4 rounded-lg shadow mt-5">
+            <h2 class="text-lg font-semibold mb-4">Filters</h2>
+            <input id="search-input-field" type="text" placeholder="Search..."
+                class="w-full border rounded-lg p-2 mb-4">
+            <div class="mb-4">
+                <h3 class="font-semibold mb-2">Category</h3>
+                <select class="w-full border rounded-lg p-2" id="pricing-sort-filter">
+                    <option value="random">Random</option>
+                    <option value="lowtohigh">Price Low to High</option>
+                    <option value="hightolow">Price High to Low</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <h3 class="font-semibold mb-2">Price Range</h3>
+                <input id="selectedPrice" type="range" min="0" max="100" value="40" step="1" class="w-full">
+                <div class="flex justify-between text-sm text-gray-500">
+                    <span>$0</span>
+                    <div class="price">
+                        $<span id="priceValue">40</span>
+                    </div>
+                    <span>$100+</span>
+                </div>
+            </div>
+            <div class="mb-4" id="rating-form">
+                <!-- render rating starts here from renderStarsToFilter.js -->
+            </div>
+            <div class="mb-4">
+                <h3 class="font-semibold mb-2">Product Type</h3>
+                <div class="space-y-1 text-sm text-gray-700">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2" name="productType" value="pant"> Pants
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2" name="productType" value="shorts"> Shorts
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2" name="productType" value="shirt"> Shirts
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2" name="productType" value="shoes"> Shoes
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2" name="productType" value="t-shirt"> T-Shirts
+                    </label>
+                </div>
+            </div>
+
+            <button id="filter-btn" class="btn btn-primary">Search</button>
+        </aside>
+
+        <main id="products-grid" class="lg:w-3/4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6  mt-5">
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script src="../Scripts/renderStarsToFilter.js" type="module"></script>
+    <script src="../Scripts/utils.js" type="module"></script>
+    <script src="../Scripts/home.js" type="module"></script>
+    <script src="../Scripts/filter.js" type="module"></script>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    background-image: url(../Public/logincover.avif);
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    background-repeat: no-repeat;
+    color: brown;    
+}
+.btn{
+    background-color:tan;
+    cursor: pointer;
+    color: brown;
+    transition: background-color 0.3s, color 0.3s;
+}
+h1{
+    font-weight: 800;
+    font-size: 78px;
+}

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seller Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <!-- Custom CSS -->
+    <!-- <link rel="stylesheet" href="style.css" /> -->
+
+    <style>
+      .kpi-card {
+        border-radius: 0.6rem;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      }
+      .table-fixed {
+        max-height: 360px;
+        overflow: auto;
+        display: block;
+      }
+      #orders-tbody tr td {
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Seller Dashboard</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navCollapse"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navCollapse">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+            <!-- <li class="nav-item me-3 text-white">
+              <i class="fas fa-bell"></i> <span id="notification-count">0</span>
+            </li> -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-white"
+                href="#"
+                id="userMenu"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="fas fa-user-circle"></i>
+                <span id="user-name">Seller</span>
+              </a>
+              <ul
+                class="dropdown-menu dropdown-menu-end"
+                aria-labelledby="userMenu"
+              >
+                <li><a class="dropdown-item" href="#">Profile</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item" href="#">Logout</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Wrapper -->
+    <div class="d-flex" id="wrapper">
+      <!-- Sidebar -->
+      <div class="bg-dark border-end" id="sidebar-wrapper">
+        <div class="list-group list-group-flush">
+          <a
+            href="#"
+            class="list-group-item list-group-item-action bg-dark text-white active"
+          >
+            <i class="fas fa-home me-2"></i> Home
+          </a>
+  
+        </div>
+      </div>
+
+      <!-- Page Content -->
+      <div id="page-content-wrapper" class="container-fluid">
+        <div class="container-fluid py-4">
+          <h1 class="mb-1">Dashboard</h1>
+          <p class="text-muted mb-4">Overview of sales, orders and products.</p>
+
+          <!-- KPIs -->
+          <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+              <div class="p-3 bg-white kpi-card">
+                <small>Total Sales</small>
+                <h4 id="kpi-total-sales">$0</h4>
+                <small class="text-muted">Last 30 days</small>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="p-3 bg-white kpi-card">
+                <small>New Users</small>
+                <h4 id="kpi-new-users">0</h4>
+                <small class="text-muted">Today</small>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="p-3 bg-white kpi-card">
+                <small>Pending Orders</small>
+                <h4 id="kpi-pending-orders">0</h4>
+                <small class="text-muted">Need shipping</small>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="p-3 bg-white kpi-card">
+                <small>Avg Rating</small>
+                <h4 id="kpi-avg-rating">0.0</h4>
+                <small class="text-muted">Customer rating</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Row -->
+          <div class="row g-4 mt-3">
+            <!-- Chart + Orders -->
+            <div class="col-lg-8">
+              <div class="bg-white p-3 kpi-card mb-3">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-2"
+                >
+                  <h5 class="mb-0">Sales Chart</h5>
+                  <div class="d-flex gap-2 align-items-center">
+                    <label class="mb-0">Range</label>
+                    <select id="sales-range" class="form-select form-select-sm">
+                      <option value="7">7 days</option>
+                      <option value="30" selected>30 days</option>
+                      <option value="90">90 days</option>
+                    </select>
+                  </div>
+                </div>
+                <canvas id="salesChart" height="500" width="800"></canvas>
+              </div>
+
+              <div class="bg-white p-3 kpi-card">
+                <div
+                  class="d-flex justify-content-between mb-2 align-items-center"
+                >
+                  <h6 class="mb-0">Recent Orders</h6>
+                  <div class="d-flex gap-2">
+                    <input
+                      id="orders-search"
+                      class="form-control form-control-sm"
+                      placeholder="Search customer or order id"
+                    />
+                    <select
+                      id="orders-status-filter"
+                      class="form-select form-select-sm"
+                    >
+                      <option value="all">All</option>
+                      <option value="pending">Pending</option>
+                      <option value="shipped">Shipped</option>
+                      <option value="cancelled">Cancelled</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="table-responsive table-fixed">
+                  <table
+                    class="table table-striped table-hover mb-0 align-middle"
+                  >
+                    <thead class="table-light position-sticky top-0">
+                      <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="orders-tbody"></tbody>
+                  </table>
+                </div>
+                <div
+                  class="mt-2 d-flex justify-content-between align-items-center"
+                >
+                  <small id="orders-count">0 orders</small>
+                  <nav>
+                    <ul
+                      class="pagination pagination-sm mb-0"
+                      id="orders-pagination"
+                    ></ul>
+                  </nav>
+                </div>
+              </div>
+            </div>
+
+            <!-- Products + Notifications -->
+            <div class="col-lg-4">
+              <div class="bg-white p-3 kpi-card mb-3">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-2"
+                >
+                  <h6 class="mb-0">My Products</h6>
+                  <button id="btn-add-product" class="btn btn-sm btn-primary">
+                    + Add
+                  </button>
+                </div>
+                <input
+                  id="product-search"
+                  class="form-control form-control-sm mb-2"
+                  placeholder="Search products"
+                />
+                <div
+                  class="table-responsive"
+                  style="max-height: 260px; overflow: auto"
+                >
+                  <table class="table table-sm mb-0 align-middle">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                      </tr>
+                    </thead>
+                    <tbody id="products-tbody"></tbody>
+                  </table>
+                </div>
+                <div class="mt-2 d-flex justify-content-between">
+                  <small id="products-count">0 products</small>
+                  <button
+                    id="btn-export-products"
+                    class="btn btn-sm btn-outline-secondary"
+                  >
+                    Export CSV
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="../Scripts/dashboard.js"></script>
+  </body>
+</html>

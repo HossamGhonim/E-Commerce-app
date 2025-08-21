@@ -1,0 +1,253 @@
+/* =================================================================
+   GENERAL STYLING & LAYOUT
+================================================================= */
+
+.list-group-item {
+    border: none !important;
+}
+
+.navbar {
+    background-color: #6c757d;
+}
+
+.header-li {
+    background-color: grey;
+    color: black;
+    font-size: large;
+    font-weight: bold;
+    border-radius: 5px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+
+/* =================================================================
+   TABLE GRID LAYOUTS (PRODUCTS & USERS)
+================================================================= */
+
+/* Base grid layout for the products table */
+.table-container {
+    display: grid;
+    grid-template-columns: 120px 1fr 180px 120px 180px 120px;
+    gap: 20px;
+    width: 100%;
+    min-width: 0; /* Important for grid truncation */
+    align-items: start;
+}
+
+/* Base grid layout for the users table */
+.user-table-container {
+    display: grid;
+    grid-template-columns: 1fr 200px 150px 200px;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+}
+
+/* Column alignment rules */
+.col-image,
+.col-category,
+.col-usertype,
+.col-price,
+.col-password,
+.col-rating,
+.col-actions {
+    justify-self: center;
+    align-self: center;
+}
+
+.col-title,
+.col-username {
+    justify-self: start;
+    min-width: 0; /* Allows shrinking below content size */
+    padding: 0px 5px;
+}
+
+.col-category,
+.col-usertype {
+    text-transform: capitalize;
+}
+
+
+/* =================================================================
+   RESPONSIVE BREAKPOINTS
+================================================================= */
+
+@media (max-width: 1200px) {
+    .table-container {
+        grid-template-columns: 100px 1fr 150px 100px 150px 120px;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 992px) {
+    .table-container {
+        grid-template-columns: 80px 1fr 120px 80px 120px 120px;
+        gap: 10px;
+    }
+    .user-table-container {
+        grid-template-columns: 1fr 150px 120px 180px;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .table-container {
+        grid-template-columns: 60px 1fr 100px 70px 100px 120px;
+        gap: 8px;
+    }
+    .user-table-container {
+        grid-template-columns: 1fr 120px 100px 150px;
+        gap: 10px;
+    }
+    .product-image {
+        height: 60px;
+        width: 60px;
+    }
+}
+
+/* Hide less critical columns on smaller screens */
+@media (max-width: 645px) {
+    .table-container {
+        grid-template-columns: 50px 1fr 120px 120px;
+        gap: 5px;
+    }
+    .user-table-container {
+        grid-template-columns: 1fr 100px 120px;
+        gap: 8px;
+    }
+    .col-rating,
+    .col-password,
+    .col-category {
+        display: none;
+    }
+    .product-image {
+        height: 50px;
+        width: 50px;
+    }
+}
+
+/* Drastically simplify layout for very small screens */
+@media (max-width: 480px) {
+    .table-container {
+        grid-template-columns: 60px 120px;
+        gap: 10px;
+    }
+    .col-price,
+    .col-category,
+    .col-rating,
+    .col-title {
+        display: none;
+    }
+    .user-table-container {
+        grid-template-columns: 1fr 120px;
+        gap: 10px;
+    }
+    .col-password,
+    .col-usertype {
+        display: none;
+    }
+    .product-image {
+        height: 50px;
+        width: 50px;
+    }
+    .col-title {
+        justify-self: auto;
+    }
+}
+
+
+/* =================================================================
+   COMPONENT STYLING
+================================================================= */
+
+/* Product image styling */
+.product-image {
+    height: 80px;
+    width: 80px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+/* Multi-line title truncation */
+.multiline-title {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    line-height: 1.4;
+    max-width: 100%;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Limit to 3 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-left: 3px;
+}
+
+/* Table header and row styling */
+.table-header {
+    background-color: #6c757d;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.table-row {
+    border-bottom: 1px solid #dee2e6;
+}
+
+.table-row:hover {
+    background-color: #f8f9fa;
+}
+
+.table-row p {
+    margin: 0;
+}
+
+/* Custom user type badges */
+.badge-admin {
+    background-color: #dc3545 !important;
+}
+.badge-seller {
+    background-color: #fd7e14 !important;
+}
+.badge-customer {
+    background-color: #198754 !important;
+}
+
+/* Password visibility toggle styling */
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.password-toggle {
+    cursor: pointer;
+    color: #6c757d;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #495057;
+}
+
+.password-text {
+    font-family: monospace;
+    font-size: 14px;
+    min-width: 80px;
+}
+
+/* Style for the browser's built-in search cancel button */
+#searchInput::-webkit-search-cancel-button {
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#searchInput::-webkit-search-cancel-button:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}

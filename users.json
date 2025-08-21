@@ -1,0 +1,182 @@
+{
+  "users": [
+    {
+      "username": "Karim",
+      "password": "emilyspass",
+      "usertype": "admin"
+    },
+    {
+      "username": "Hossam",
+      "password": "emilyspass",
+      "usertype": "admin"
+    },
+    {
+      "username": "Mosaad",
+      "password": "emilyspass",
+      "usertype": "admin"
+    },
+    {
+      "username": "Khamis",
+      "password": "emilyspass",
+      "usertype": "admin"
+    },
+    {
+      "username": "Maged",
+      "password": "emilyspass",
+      "usertype": "admin"
+    },
+    {
+      "username": "emilys",
+      "password": "emilyspass",
+      "usertype": "seller"
+    },
+    {
+      "username": "michaelw",
+      "password": "michaelwpass",
+      "usertype": "seller"
+    },
+    {
+      "username": "sophiab",
+      "password": "sophiabpass",
+      "usertype": "seller"
+    },
+    {
+      "username": "jamesd",
+      "password": "jamesdpass",
+      "usertype": "seller"
+    },
+    {
+      "username": "emmaj",
+      "password": "emmajpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "oliviaw",
+      "password": "oliviawpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "alexanderj",
+      "password": "alexanderjpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "avat",
+      "password": "avatpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "ethanm",
+      "password": "ethanmpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "isabellad",
+      "password": "isabelladpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "liamg",
+      "password": "liamgpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "miar",
+      "password": "miarpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "noahh",
+      "password": "noahhpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "charlottem",
+      "password": "charlottempass",
+      "usertype": "customer"
+    },
+    {
+      "username": "williamg",
+      "password": "williamgpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "averyp",
+      "password": "averyppass",
+      "usertype": "customer"
+    },
+    {
+      "username": "evelyns",
+      "password": "evelynspass",
+      "usertype": "customer"
+    },
+    {
+      "username": "logant",
+      "password": "logantpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "abigailr",
+      "password": "abigailrpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "jacksone",
+      "password": "jacksonepass",
+      "usertype": "customer"
+    },
+    {
+      "username": "madisonc",
+      "password": "madisoncpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "elijahs",
+      "password": "elijahspass",
+      "usertype": "customer"
+    },
+    {
+      "username": "chloem",
+      "password": "chloempass",
+      "usertype": "customer"
+    },
+    {
+      "username": "mateon",
+      "password": "mateonpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "harpere",
+      "password": "harperepass",
+      "usertype": "customer"
+    },
+    {
+      "username": "evelyng",
+      "password": "evelyngpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "danielc",
+      "password": "danielcpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "lilyb",
+      "password": "lilybpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "henryh",
+      "password": "henryhpass",
+      "usertype": "customer"
+    },
+    {
+      "username": "addisonw",
+      "password": "addisonwpass",
+      "usertype": "customer"
+    }
+  ],
+  "total": 30,
+  "skip": 0,
+  "limit": 30
+}

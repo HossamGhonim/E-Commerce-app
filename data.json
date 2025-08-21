@@ -1,0 +1,121 @@
+{
+  "stats": {
+    "totalSales": 18450.75,
+    "newUsers": 27,
+    "pendingOrders": 12,
+    "avgRating": 4.7
+  },
+  "orders": [
+    {
+      "id": 1103,
+      "customer": "Ahmed Ali",
+      "date": "2025-07-31",
+      "total": 120,
+      "status": "pending"
+    },
+    {
+      "id": 1102,
+      "customer": "Sara Mohamed",
+      "date": "2025-07-30",
+      "total": 230,
+      "status": "shipped"
+    },
+    {
+      "id": 1101,
+      "customer": "Khaled Noor",
+      "date": "2025-07-29",
+      "total": 89.5,
+      "status": "cancelled"
+    },
+    {
+      "id": 1100,
+      "customer": "Mariam Hassan",
+      "date": "2025-07-28",
+      "total": 450,
+      "status": "shipped"
+    },
+    {
+      "id": 1099,
+      "customer": "Hesham Samir",
+      "date": "2025-07-27",
+      "total": 75,
+      "status": "pending"
+    },
+    {
+      "id": 1098,
+      "customer": "Norhan Mahmoud",
+      "date": "2025-07-26",
+      "total": 199.99,
+      "status": "shipped"
+    },
+    {
+      "id": 1097,
+      "customer": "Ali Rabie",
+      "date": "2025-07-25",
+      "total": 49.5,
+      "status": "pending"
+    },
+    {
+      "id": 1096,
+      "customer": "Dina Fahmy",
+      "date": "2025-07-24",
+      "total": 320,
+      "status": "shipped"
+    },
+    {
+      "id": 1095,
+      "customer": "Omar Yousry",
+      "date": "2025-07-23",
+      "total": 60,
+      "status": "pending"
+    },
+    {
+      "id": 1094,
+      "customer": "Lina Samir",
+      "date": "2025-07-22",
+      "total": 130,
+      "status": "shipped"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "White Shirt",
+      "price": 25.5,
+      "stock": 12,
+      "image": "https://via.placeholder.com/80?text=Shirt"
+    },
+    {
+      "id": 2,
+      "name": "Jeans",
+      "price": 40.0,
+      "stock": 9,
+      "image": "https://via.placeholder.com/80?text=Jeans"
+    },
+    {
+      "id": 3,
+      "name": "Sneakers",
+      "price": 59.99,
+      "stock": 4,
+      "image": "https://via.placeholder.com/80?text=Shoes"
+    },
+    {
+      "id": 4,
+      "name": "Winter Gloves",
+      "price": 10.0,
+      "stock": 30,
+      "image": "https://via.placeholder.com/80?text=Gloves"
+    },
+    {
+      "id": 5,
+      "name": "Wristwatch",
+      "price": 79.5,
+      "stock": 2,
+      "image": "https://via.placeholder.com/80?text=Watch"
+    }
+  ],
+  "notifications": [
+    { "id": 1, "text": "New order received #1103" },
+    { "id": 2, "text": "Low stock: Sneakers" }
+  ]
+}
